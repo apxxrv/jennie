@@ -5,7 +5,7 @@ Jenny is an AI accounts-payable agent that runs a company's weekly vendor paymen
 **The core rule:** money never goes to a new destination without proof from outside the channel that asked for it.
 **The demo moment:** a judge emails "we changed banks" from a lookalike domain; Jenny holds the payment, calls the real vendor at the number on the vendor's own website, hears "No, we never changed banks", and blocks it.
 
-**Live link:** _coming soon (placeholder)_
+**Local demo:** [Screenshots](#screenshots) · [Run it locally](#run-it-locally) · [Deployment setup](#deploy)
 **Video:** [jenny-launch.mp4](demo/launch-video/jenny-launch.mp4) (1:41, Devpost and backup demo) and a [30-second cut](demo/launch-video/jenny-30s.mp4). See [Launch video](#launch-video).
 
 Contents: [Screenshots](#screenshots) · [How it works](#how-it-works) · [Launch video](#launch-video) · [Run it locally](#run-it-locally) · [Deploy](#deploy) · [Sponsor features used](#sponsor-features-used) · [Real vs simulated](#real-vs-simulated) · [Security](#security) · [Auditor access (MCP)](#auditor-access-mcp) · [Red team results](#red-team-results) · [Known limitations](#known-limitations) · [Path to production](#path-to-production) · [Frontend](#frontend) · [CRS integration](#crs-integration) · [Built with](#built-with)
@@ -117,7 +117,7 @@ No public deployment exists yet; the demo runs from a laptop with an ngrok tunne
 3. **Frontend** (Vercel): root `frontend/`, build `npm run build`, output `dist/`, environment `VITE_API_URL=<backend address>` and `VITE_USE_MOCKS=false`.
 4. Check the board on a phone over cellular.
 
-Live link: _placeholder, add when deployed_
+The Pages workflow publishes only the fictional vendor sites. To host those fixtures under your own account, enable GitHub Pages with **GitHub Actions** as the source, run **Publish vendor sites**, and set `PAGES_BASE_URL` to your deployment URL. See [vendor site setup](docs/sites.md).
 
 ## Sponsor features used
 
@@ -168,7 +168,7 @@ Reverse phone (Accurate Append), email risk (AtData Fraud Finder) and identity v
 | Called with `apify-client`: start the Actor run, wait up to 20 s in total, read the default dataset | `backend/app/services/contacts.py` | Call card, "Number found by Apify Vendor Contact Verifier" |
 | Results cached for one hour per vendor; the number is stored in `vendor_contacts` with its `source_url` | `contacts.py`, `verify.py` | |
 
-Apify Store link: _placeholder, add when the Actor is published_ (see `docs/apify.md`).
+[Vendor Contact Verifier setup](docs/apify.md)
 
 ### Capital One Nessie
 
@@ -269,8 +269,6 @@ Per sponsor:
 - **A vendor verification portal:** vendors confirm a bank change from a link sent to the contact on file, as a second out-of-band channel beside the call.
 - **Monitoring:** alerts on holds, call failures, CRS or Apify outages and unusual approval rates; the status endpoint already reports each service.
 - **Architecture changes:** Postgres instead of SQLite; logins and roles for the AP clerk and the controller (approve and reject behind them); a job queue so calls and runs survive restarts and several calls can run at once; voicemail detection; Twilio Media Streams for a live conversational voice; secrets in a vault.
-
-Customer quote: _placeholder_
 
 ## Frontend
 
